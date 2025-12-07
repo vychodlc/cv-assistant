@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { ConfigProvider } from "antd";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,7 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "CV Assistant - AI 驱动的智能简历助手",
-  description: "使用 AI 持续优化你的简历，让每次更新都更专业。基于 LangChain 的智能简历生成工具。",
+  description:
+    "使用 AI 持续优化你的简历，让每次更新都更专业。基于 LangChain 的智能简历生成工具。",
 };
 
 export default function RootLayout({
@@ -27,7 +29,17 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ConfigProvider
+          theme={{
+            components: {
+              Form: {
+                itemMarginBottom: 0,
+              },
+            },
+          }}
+        >
+          {children}
+        </ConfigProvider>
       </body>
     </html>
   );
