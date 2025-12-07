@@ -30,9 +30,9 @@ export interface Skill {
 export interface ProjectExperience {
   title: string;
   description: string;
-  highlights: string[];
-  challenge: string;
-  suggestion: string;
+  highlights?: string[];
+  challenge?: string;
+  suggestion?: string;
   technologies?: string[];
   duration?: string;
 }
@@ -106,6 +106,22 @@ export function formatCV(cv: CVData): string {
     });
   }
 
+  // 工作经历
+  if (cv.workExperience.length > 0) {
+    markdown += "## 👔 工作经历\n\n";
+    cv.workExperience.forEach((work) => {
+      markdown += `### ${work.company} - ${work.position}\n`;
+      markdown += `${work.startDate} - ${work.endDate}\n\n`;
+      markdown += `${work.description}\n\n`;
+      if (work.achievements.length > 0) {
+        work.achievements.forEach((achievement) => {
+          markdown += `- ${achievement}\n`;
+        });
+        markdown += "\n";
+      }
+    });
+  }
+
   // 项目经历
   if (cv.projects.length > 0) {
     markdown += "## 💼 项目经历\n\n";
@@ -119,26 +135,6 @@ export function formatCV(cv: CVData): string {
       
       if (project.technologies && project.technologies.length > 0) {
         markdown += `**技术栈：** ${project.technologies.join("、")}\n\n`;
-      }
-      
-      markdown += `[!highlight] ${project.highlights.join(" | ")}\n\n`;
-      markdown += `[!challenge] ${project.challenge}\n\n`;
-      markdown += `[!suggestion] ${project.suggestion}\n\n`;
-    });
-  }
-
-  // 工作经历
-  if (cv.workExperience.length > 0) {
-    markdown += "## 👔 工作经历\n\n";
-    cv.workExperience.forEach((work) => {
-      markdown += `### ${work.company} - ${work.position}\n`;
-      markdown += `${work.startDate} - ${work.endDate}\n\n`;
-      markdown += `${work.description}\n\n`;
-      if (work.achievements.length > 0) {
-        work.achievements.forEach((achievement) => {
-          markdown += `- ${achievement}\n`;
-        });
-        markdown += "\n";
       }
     });
   }

@@ -71,7 +71,7 @@ const CategoryBlock = ({ config, form }: CategoryBlockProps) => {
           rows.push(
             <Row key={`row-${index}`} gutter={16}>
               {currentRowItems.map((rowItem) => (
-                <Col span={12} key={rowItem.name}>
+                <Col span={8} key={rowItem.name}>
                   {renderFormItem(rowItem, [config.name])}
                 </Col>
               ))}
@@ -97,7 +97,7 @@ const CategoryBlock = ({ config, form }: CategoryBlockProps) => {
       rows.push(
         <Row key="row-last" gutter={16}>
           {currentRowItems.map((item) => (
-            <Col span={12} key={item.name}>
+            <Col span={8} key={item.name}>
               {renderFormItem(item, [config.name])}
             </Col>
           ))}
@@ -164,7 +164,7 @@ const CategoryBlock = ({ config, form }: CategoryBlockProps) => {
                       rows.push(
                         <Row key={`row-${idx}`} gutter={16}>
                           {currentRowItems.map((rowItem) => (
-                            <Col span={12} key={rowItem.name}>
+                            <Col span={8} key={rowItem.name}>
                               {renderFormItem(rowItem, [field.name])}
                             </Col>
                           ))}
@@ -190,7 +190,7 @@ const CategoryBlock = ({ config, form }: CategoryBlockProps) => {
                   rows.push(
                     <Row key="row-last" gutter={16}>
                       {currentRowItems.map((item) => (
-                        <Col span={12} key={item.name}>
+                        <Col span={8} key={item.name}>
                           {renderFormItem(item, [field.name])}
                         </Col>
                       ))}
